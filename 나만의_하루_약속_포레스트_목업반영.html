@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#234d39"><title>나만의 하루 약속</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--deep:#234d39;--green:#39714d;--mint:#eaf3ed;--bg:#f5f8f5;--ink:#20352a;--muted:#7b8981;--line:#e7eee9;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;padding-bottom:100px}
+header{max-width:760px;margin:auto;padding:22px 20px 12px;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:23px;margin:0;font-weight:800;letter-spacing:-.7px}header p{font-size:13px;color:var(--muted);margin:5px 0 0}
+main{max-width:760px;margin:auto;padding:8px 16px 30px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:19px;margin:13px 0;box-shadow:0 4px 18px #183b2408}
+h2{font-size:21px;letter-spacing:-.5px;margin:2px 0 14px}h3{font-size:16px;margin:12px 0 8px}
+.small{font-size:12px;color:var(--muted);line-height:1.65}.muted{color:var(--muted)}
+.hero{background:var(--deep);color:white;border:0;padding:24px;border-radius:28px;margin-top:12px}
+.hero .eyebrow{font-size:14px;color:#dcebe1}.hero .current{font-size:54px;font-weight:750;letter-spacing:-2px;margin:9px 0 0}.hero .unit{font-size:19px;margin-left:5px;color:#dcebe1}
+.goalbox{background:#316448;border-radius:18px;padding:13px 16px;min-width:125px}.goalbox span{display:block;font-size:12px;color:#d3e7d9}.goalbox b{font-size:25px;display:block;margin-top:5px}
+.herorow{display:flex;justify-content:space-between;align-items:center;gap:10px}.progress{height:10px;border-radius:10px;background:#547b64;overflow:hidden;margin:13px 0 7px}.progress span{display:block;height:100%;background:#bce4c9;border-radius:10px}
+.progresslabels{display:flex;justify-content:space-between;color:#c2d8ca;font-size:12px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:23px 4px 8px}.sectionhead h2{margin:0}
+.badge{display:inline-flex;padding:6px 10px;background:var(--mint);color:var(--green);border-radius:30px;font-size:12px;font-weight:650}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:13px;padding:12px;font:inherit;background:#fff;color:var(--ink);margin-top:5px}
+textarea{min-height:76px;resize:vertical}label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:13px;padding:13px 15px;background:var(--mint);color:var(--green);font-weight:700;margin-top:10px}.btn.primary{background:var(--green);color:white}.btn.full{width:100%}
+.listitem{border-bottom:1px solid var(--line);padding:12px 0;font-size:14px;line-height:1.55}.listitem:last-child{border:0}
+.workrow{display:flex;align-items:center;gap:13px}.day{width:52px;height:52px;display:grid;place-items:center;border-radius:16px;background:var(--mint);color:var(--green);font-size:22px;font-weight:700;flex-shrink:0}.workrow b{font-size:15px}.workrow small{display:block;color:var(--muted);margin-top:4px}
+.exercise-img{display:block;width:100%;max-width:340px;height:180px;object-fit:contain;background:#f7faf7;border-radius:14px;margin:10px auto}
+details{border-top:1px solid var(--line);padding:12px 0}summary{font-weight:700;cursor:pointer}
+.tabs{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:9px max(10px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);max-width:760px;margin:auto}
+.tabs button{border:0;background:transparent;color:#89958d;font:inherit;font-size:11px;padding:7px 2px;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.tabs button.active{color:var(--green);background:var(--mint);font-weight:750}
+.tabs svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.page{display:none}.page.active{display:block}
+.daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.daygrid div{padding:10px 2px;border-radius:10px;font-size:12px}.daygrid .today{background:var(--green);color:white}.daygrid .logged{outline:1px solid #9cbea6;background:var(--mint)}
+.chart{width:100%;height:150px;display:block}.history{font-size:13px}
+footer{text-align:center;color:#9aa69e;font-size:11px;padding:20px}
+@media(min-width:650px){main{padding-left:24px;padding-right:24px}.hero{padding:28px}.card{padding:22px}}
+
+.guide-visual{display:flex;align-items:center;justify-content:center;width:100%;height:150px;margin:10px auto;background:linear-gradient(135deg,#eef5ef,#f9fbf8);border-radius:16px;overflow:hidden}
+.meal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.meal-card{border:1px solid var(--line);border-radius:16px;padding:10px;background:#fbfdfb;min-width:0}
+.meal-art{height:105px;display:grid;place-items:center;background:#eff5ef;border-radius:12px;font-size:56px}
+.meal-card b{display:block;margin:8px 0 3px;font-size:14px}
+.meal-card p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
+
+.gif-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.gif-card{border:1px solid var(--line);border-radius:14px;padding:10px;min-width:0;background:#fbfdfb}
+.gif-card img{width:100%;aspect-ratio:1/1;object-fit:contain;display:block;background:#f0f4f1;border-radius:10px;margin:7px 0}
+.gif-card small{font-size:11px;color:var(--muted)}
+.meal-art{height:120px!important;overflow:hidden}
+.meal-art img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:360px){.gif-grid{grid-template-columns:1fr}}
+
+
+.gif-source-link{display:flex;min-height:90px;align-items:center;justify-content:center;text-align:center;background:#eef4ef;border-radius:10px;padding:10px;color:#205b3d;font-weight:700;text-decoration:none;margin:7px 0}
+
+
+
+
+
+.strength-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(62px,.7fr) minmax(75px,.8fr) 36px;gap:6px;align-items:center;margin:8px 0}
+.strength-row input{min-width:0;width:100%;padding:11px 8px;font-size:14px}
+.strength-row button{padding:9px 0;min-width:36px}
+.strength-head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(62px,.7fr) minmax(75px,.8fr) 36px;gap:6px;color:var(--muted);font-size:11px;margin-top:10px}
+@media(max-width:380px){.strength-row,.strength-head{grid-template-columns:minmax(0,1.3fr) 58px 70px 32px;gap:4px}}
+
+/* Forest & cream visual refresh */
+.goal-overview{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 13px}.goal-ring{width:76px;height:76px;flex:0 0 76px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:conic-gradient(#315f43 var(--progress),#e8e4d8 0);position:relative;color:#244b36}.goal-ring:before{content:"";position:absolute;inset:6px;border-radius:50%;background:#fffdf7}.goal-ring b,.goal-ring small{position:relative}.goal-ring b{font-size:19px}.goal-ring small{font-size:10px;color:#7d867b}
+:root{--deep:#173d2d;--green:#315f43;--mint:#e5eee5;--bg:#f2eee3;--ink:#26372c;--muted:#7d867b;--line:#e7e0d2;--white:#fffdf7}
+body{background:#f2eee3}
+header.forest-header{position:relative;isolation:isolate;display:flex;align-items:flex-start;justify-content:space-between;min-height:190px;max-width:none;padding:25px max(22px,calc((100% - 712px)/2)) 70px;color:#fffdf5;background:linear-gradient(115deg,#173d2d 0%,#244d38 60%,#315b43 100%);overflow:hidden}
+.header-copy{position:relative;z-index:2}.header-kicker{font-size:10px;letter-spacing:2px;color:#c7d6c7;font-weight:750}.forest-header h1{font-size:25px;margin:10px 0 4px;color:#fffdf5}.forest-header p{font-size:13px;color:#d8e2d7;margin:0}.header-mark{position:relative;z-index:2;border:1px solid #ffffff55;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;color:#e8dcb8}.forest-art{position:absolute;z-index:1;inset:0 0 0 0;opacity:.95;pointer-events:none}.forest-art svg{width:100%;height:100%;display:block}.forest-header:after{content:"";position:absolute;z-index:1;inset:auto 0 0;height:30px;background:linear-gradient(transparent,#f2eee3)}
+main{padding-top:0}.hero{margin-top:-22px;position:relative;z-index:2;background:#214b36;border:1px solid #ffffff16;box-shadow:0 10px 26px #173d2d24}.card{background:#fffdf7;border-color:#e8e0d1;box-shadow:0 5px 16px #3b382508;border-radius:22px}.goalbox{background:#315f43}.sectionhead{margin-top:25px}.badge{background:#e5ecdf;color:#315f43}.day{background:#e8eee3;color:#315f43}.btn{background:#e8eee3;color:#315f43}.btn.primary{background:#315f43;color:#fffdf7}.tabs{background:#fffdf2f2;border-color:#e4ddcf}.tabs button.active{background:#e8eee3;color:#315f43}
+#todaySummary{padding:15px 19px}#todaySummary .listitem{padding:11px 0}#todaySummary .listitem:first-child{border-top:0}
+.chart{height:164px}.history .listitem{background:#faf8f0;border-radius:10px;padding:9px 11px;margin:5px 0;border:0}
+input,textarea,select{background:#fffefa;border-color:#e5dfd2} .meal-card,.gif-card{background:#faf8f0;border-color:#e8e0d1}.meal-art,.guide-visual{background:#edf0e6}
+@media(max-width:420px){header.forest-header{min-height:175px;padding:23px 20px 65px}.forest-header h1{font-size:23px}.header-mark{width:34px;height:34px}}
+
+</style>
+<style id="remove-scroll-top-control">
+/* 스크롤 위로 이동하는 떠있는 화살표 버튼 제거 */
+#scrollTopBtn, button#scrollTopBtn, a#scrollTopBtn { display:none !important; visibility:hidden !important; pointer-events:none !important; }
+</style>
+</head>
+<body>
+<header class="forest-header"><div class="header-copy"><span class="header-kicker">MY DAILY PROMISE</span><h1>나만의 하루 약속</h1><p>오늘도 가볍게, 꾸준하게</p></div><span class="header-mark" aria-hidden="true">✦</span><div class="forest-art" aria-hidden="true"><svg viewBox="0 0 760 190" preserveAspectRatio="xMidYMax slice"><path d="M0 145 Q120 80 230 140 T470 125 T760 110 V190 H0Z" fill="#183d2d"/><path d="M0 160 L65 45 130 160Z M75 170 L155 25 235 170Z M190 165 L265 55 340 165Z M500 170 L585 35 670 170Z M625 170 L700 55 775 170Z" fill="#315b43" opacity=".9"/><path d="M35 190V112 M155 190V96 M270 190V130 M590 190V100 M700 190V118" stroke="#183d2d" stroke-width="13"/><circle cx="535" cy="42" r="23" fill="#d8c99b" opacity=".9"/><g fill="#e7e2cf" transform="translate(390 82)"><circle cx="0" cy="0" r="8"/><path d="M-3 10 L-16 39 L-2 48 L10 26 L25 40 L31 34 L12 13Z"/><path d="M-13 37 L-27 66 L-19 70 L-1 49 M8 43 L20 69 L29 66 L17 39"/></g></svg></div></header>
+<main>
+<section id="home" class="page active">
+ <div class="card hero">
+  <div class="eyebrow">나의 감량 여정</div>
+  <div class="herorow"><div><div class="current" id="weightNow">103.0<span class="unit">kg</span></div><div class="eyebrow">현재 체중</div></div><div class="goalbox"><span>목표 체중</span><b>78 kg</b></div></div>
+  <p id="remaining" style="margin:20px 0 8px;font-size:15px">목표까지 25.0kg 남았어요</p><div class="progress"><span id="goalProgress" style="width:0%"></span></div>
+  <div class="progresslabels"><span>시작 103kg</span><span>목표 78kg</span></div>
+ </div>
+ <div class="sectionhead"><h2>체중 변화</h2></div>
+ <div class="card"><div class="small">최근 기록</div><div style="font-size:30px;font-weight:750;margin:2px 0 4px" id="latestWeight">103.0 kg</div><svg class="chart" id="weightChart" viewBox="0 0 600 150" preserveAspectRatio="none" aria-label="체중 변화 그래프"></svg><div id="weightHistory" class="history small">아직 체중 기록이 없습니다.</div>
+  <label>이번 주 측정 날짜</label><input id="weightDate" type="date"><div class="row"><input id="weight" type="number" step="0.1" min="30" max="300" placeholder="몸무게 (kg)"><button class="btn primary" onclick="saveWeight()">체중 저장</button></div><p class="small">일주일에 한 번, 비슷한 요일과 시간에 측정하세요.</p>
+ </div>
+ <div class="sectionhead"><h2>오늘의 루틴</h2><span class="small" id="todayDate"></span></div>
+ <div class="card" id="todaySummary"></div>
+ <div class="sectionhead"><h2>이번 주 운동 계획</h2><span class="small">주 3회</span></div>
+ <div class="card">
+  <div class="listitem workrow"><span class="day">월</span><div><b>가슴 · 삼두</b><small>근력운동 + 러닝 20분</small></div></div>
+  <div class="listitem workrow"><span class="day">수</span><div><b>등 · 이두</b><small>근력운동 + 러닝 20분</small></div></div>
+  <div class="listitem workrow"><span class="day">금</span><div><b>하체 · 어깨</b><small>근력운동 + 상태에 따라 걷기 15분</small></div></div>
+  <p class="small">통증이나 과도한 피로가 있으면 유산소를 쉬거나 가볍게 걸으세요.</p>
+ </div>
+</section>
+
+<section id="food" class="page">
+ <div class="sectionhead"><h2>식단 기록</h2><span class="badge">직접 기록</span></div>
+ <div class="card"><p class="small">식단 알림 없이 먹은 내용을 편하게 기록해요.</p><label>기록 날짜</label><input type="date" id="foodDate">
+ <label>아침</label><textarea id="breakfast" placeholder="먹은 음식과 양"></textarea><label>점심</label><textarea id="lunch" placeholder="먹은 음식과 양"></textarea><label>저녁</label><textarea id="dinner" placeholder="먹은 음식과 양"></textarea><label>간식 · 물 · 메모</label><textarea id="snack" placeholder="간식, 물 섭취 등"></textarea><button class="btn primary full" onclick="saveFood()">식단 기록 저장</button></div>
+
+ <div class="card"><h2>추천 식단 메뉴</h2><p class="small">한 끼 구성 예시예요. 양은 활동량과 포만감에 맞춰 조절하고, 알레르기나 개인 식단 제한이 있다면 재료를 바꿔 주세요.</p>
+  <h3>아침</h3><div class="meal-grid">
+   <div class="meal-card"><div class="meal-art" role="img" aria-label="그릭요거트와 과일"><img loading="lazy" src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=700&auto=format&fit=crop&q=85" alt="그릭요거트와 과일 실제 음식 사진"></div><b>그릭요거트 볼</b><p>무가당 그릭요거트 + 베리류 + 견과류 조금</p></div>
+   <div class="meal-card"><div class="meal-art" role="img" aria-label="달걀과 통곡물 토스트"><img loading="lazy" src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=700&auto=format&fit=crop&q=85" alt="달걀과 통곡물 토스트 실제 음식 사진"></div><b>달걀 토스트</b><p>삶은 달걀 또는 스크램블 + 통곡물빵 + 토마토</p></div>
+  </div>
+  <h3>점심</h3><div class="meal-grid">
+   <div class="meal-card"><div class="meal-art" role="img" aria-label="닭가슴살 현미밥 채소"><img loading="lazy" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700&auto=format&fit=crop&q=85" alt="닭가슴살 현미밥 채소 실제 음식 사진"></div><b>닭가슴살 현미밥</b><p>닭가슴살 + 현미밥 + 다양한 채소</p></div>
+   <div class="meal-card"><div class="meal-art" role="img" aria-label="연어와 샐러드"><img loading="lazy" src="https://images.unsplash.com/photo-1512621776951-a57141e63e?auto=format&fit=crop&q=85&w=700" alt="연어와 샐러드 실제 음식 사진"></div><b>연어 샐러드</b><p>구운 연어 + 잎채소 + 고구마 또는 통곡물</p></div>
+  </div>
+  <h3>저녁</h3><div class="meal-grid">
+   <div class="meal-card"><div class="meal-art" role="img" aria-label="두부 채소 볶음"><img loading="lazy" src="https://images.unsplash.com/photo-1512621776951-a57141e63e?auto=format&fit=crop&q=85&w=700" alt="두부 채소 볶음 실제 음식 사진"></div><b>두부 채소 한 그릇</b><p>두부 + 버섯·채소 + 잡곡밥 적당량</p></div>
+   <div class="meal-card"><div class="meal-art" role="img" aria-label="살코기 채소구이"><img loading="lazy" src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700&auto=format&fit=crop&q=85" alt="살코기 채소구이 실제 음식 사진"></div><b>살코기 채소구이</b><p>기름기 적은 살코기 + 구운 채소 + 감자</p></div>
+  </div>
+ </div>
+ <div class="card"><h3>식단 팁</h3><p class="small">매 끼니 단백질 식품과 채소를 포함하고, 탄수화물은 활동량과 포만감에 맞춰 조절하세요. 무리한 절식보다는 꾸준한 식사 습관이 중요합니다.</p></div>
+</section>
+
+<section id="exercise" class="page">
+ <div class="sectionhead"><h2>운동 기록</h2><span class="badge">주 3회 루틴</span></div>
+ <div class="card"><label>날짜</label><input type="date" id="exerciseDate"><label>운동 유형</label><select id="workout"><option>월요일 - 가슴 + 삼두</option><option>수요일 - 등 + 이두</option><option>금요일 - 하체 + 어깨</option><option>기타</option></select><label>근력운동 내용</label><div id="strengthRows"></div><button type="button" class="btn full" onclick="addStrengthRow()">＋ 운동 종목 추가</button>
+ <h3>근력운동 후 유산소</h3><div class="row"><div><label>유산소 종류</label><select id="cardioType"><option>러닝</option><option>걷기</option><option>휴식(피로/통증)</option></select></div><div><label>시간 (분)</label><input id="minutes" type="number" placeholder="20"></div></div><div class="row"><div><label>속도 (km/h)</label><input id="speed" type="number" step=".1" placeholder="선택"></div><div><label>경사도 (%)</label><input id="incline" type="number" step=".5" placeholder="0"></div></div><label>거리 / 메모</label><input id="distance" placeholder="선택 입력"><button class="btn primary full" onclick="saveExercise()">운동 기록 저장</button></div>
+ 
+
+
+
+</section>
+
+<section id="sleep" class="page">
+ <div class="sectionhead"><h2>수면 기록</h2><span class="badge">회복도 습관</span></div>
+ <div class="card"><label>날짜</label><input type="date" id="sleepDate"><div class="row"><div><label>취침 시간</label><input type="time" id="bed"></div><div><label>기상 시간</label><input type="time" id="wake"></div></div><p class="small" id="sleepDuration">수면 시간이 자동 계산됩니다.</p><button class="btn primary full" onclick="saveSleep()">수면 기록 저장</button></div>
+ <div class="card"><h3>나의 취침 목표</h3><span class="badge">오후 8시 ~ 10시</span><p class="small">매일 비슷한 시간에 잠자리에 들고 충분한 수면 시간을 확보해요.</p></div>
+ <div class="card"><h3>알림 시간 설정</h3><p class="small">식단 알림은 없습니다. 운동과 취침 알림 시간은 저장할 수 있습니다. 브라우저 기반 알림은 앱이 닫힌 상태에서 울림이 보장되지 않습니다.</p><label>운동 알림</label><input type="time" id="exerciseAlarm" value="18:00"><label>취침 준비 알림</label><input type="time" id="bedAlarm" value="19:30"><label>취침 알림</label><input type="time" id="sleepAlarm" value="21:30"><button class="btn full" onclick="saveAlarms()">알림 시간 저장</button><button class="btn full" onclick="requestNotify()">알림 권한 허용</button><p class="small" id="alarmStatus"></p></div>
+</section>
+
+<section id="records" class="page">
+ <div class="sectionhead"><h2>나의 기록</h2><span class="badge">달력으로 보기</span></div>
+ <div class="card"><div class="row"><button class="btn" onclick="changeMonth(-1)">이전 달</button><strong id="monthLabel" style="text-align:center;padding:13px"></strong><button class="btn" onclick="changeMonth(1)">다음 달</button></div><div class="daygrid" id="calendarGrid"></div><p class="small">기록이 있는 날짜를 눌러 식단·운동·수면·체중을 확인하세요.</p></div>
+ <div class="card"><h3 id="selectedLabel">날짜별 기록</h3><div id="selectedRecords" class="small">달력에서 날짜를 선택하세요.</div></div>
+ <div class="card"><h3>데이터 백업</h3><p class="small">기록은 이 기기의 브라우저에 저장됩니다. 앱 데이터나 브라우저 데이터를 지우기 전에 백업 파일을 내보내세요.</p><button class="btn primary full" onclick="exportData()">기록 내보내기</button><label>백업 파일 가져오기</label><input type="file" id="importFile" accept="application/json" onchange="importData(event)"></div>
+</section>
+<footer>나만의 하루 약속 · 개인 기록용</footer>
+</main>
+<nav class="tabs" aria-label="하단 메뉴">
+<button class="active" data-page="home" onclick="show('home',this)"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5.5 10v11h13V10M9 21v-7h6v7"/></svg>홈</button>
+<button data-page="food" onclick="show('food',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M2 4v16M5 4v6M8 4v6M21 4v16M18 4c0 4 3 4 3 4"/></svg>식단</button>
+<button data-page="exercise" onclick="show('exercise',this)"><svg viewBox="0 0 24 24"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg>운동</button>
+<button data-page="sleep" onclick="show('sleep',this)"><svg viewBox="0 0 24 24"><path d="M19 15.5A8 8 0 0 1 8.5 5 8.5 8.5 0 1 0 19 15.5Z"/><path d="M17 3v4M15 5h4M21 9v3M19.5 10.5h3"/></svg>수면</button>
+<button data-page="records" onclick="show('records',this)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>기록</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id), today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let data;try{data=JSON.parse(localStorage.getItem('dailyPromise')||'{}')}catch(e){data={}}
+data.food=data.food||{};data.exercise=data.exercise||{};data.sleep=data.sleep||{};data.weights=data.weights||{};data.alarms=data.alarms||{};
+let viewMonth=new Date(),selected=today();
+function persist(){localStorage.setItem('dailyPromise',JSON.stringify(data))}
+function show(id,btn){document.querySelectorAll('.page').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='records')renderCalendar();if(id==='home')renderHome();window.scrollTo(0,0)}
+function init(){loadStrengthRows();['foodDate','exerciseDate','sleepDate','weightDate'].forEach(x=>$(x).value=today());$('todayDate').textContent=new Date().toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'short'});loadAlarms();renderHome();renderCalendar();syncNativeAlarms();if('serviceWorker'in navigator)navigator.serviceWorker.register('./service-worker.js').catch(()=>{})}
+function loadExerciseForDate(){let e=data.exercise[$('exerciseDate').value];loadStrengthRows(e?.strengthItems||[]);if(e){$('workout').value=e.workout||$('workout').value;$('cardioType').value=e.type||'러닝';$('minutes').value=e.minutes||'';$('speed').value=e.speed||'';$('incline').value=e.incline||'';$('distance').value=e.distance||'';}}
+$('exerciseDate').addEventListener('change',loadExerciseForDate);
+function saveFood(){let d=$('foodDate').value;if(!d)return alert('날짜를 선택하세요.');data.food[d]={breakfast:$('breakfast').value,lunch:$('lunch').value,dinner:$('dinner').value,snack:$('snack').value};persist();renderHome();alert('식단 기록을 저장했어요.')}
+function addStrengthRow(item={}){let box=$('strengthRows');let row=document.createElement('div');row.className='strength-row';row.innerHTML='<select class="lift-name" aria-label="운동 종목 선택"><option value="">운동 종목 선택</option><optgroup label="가슴"><option>벤치프레스</option><option>인클라인 벤치프레스</option><option>덤벨 벤치프레스</option><option>덤벨 플라이</option><option>케이블 크로스오버</option><option>체스트 프레스</option><option>푸시업</option></optgroup><optgroup label="등"><option>랫풀다운</option><option>풀업</option><option>시티드 케이블 로우</option><option>바벨 로우</option><option>덤벨 로우</option><option>원암 덤벨 로우</option><option>페이스풀</option></optgroup><optgroup label="어깨"><option>숄더 프레스</option><option>덤벨 숄더 프레스</option><option>사이드 레터럴 레이즈</option><option>프론트 레이즈</option><option>리어 델트 플라이</option><option>업라이트 로우</option></optgroup><optgroup label="이두"><option>바벨 컬</option><option>덤벨 컬</option><option>해머 컬</option><option>인클라인 덤벨 컬</option><option>케이블 컬</option></optgroup><optgroup label="삼두"><option>케이블 푸시다운</option><option>로프 푸시다운</option><option>오버헤드 트라이셉스 익스텐션</option><option>스컬 크러셔</option><option>딥스</option></optgroup><optgroup label="하체"><option>스쿼트</option><option>레그 프레스</option><option>레그 익스텐션</option><option>레그 컬</option><option>루마니안 데드리프트</option><option>데드리프트</option><option>런지</option><option>힙 쓰러스트</option><option>카프 레이즈</option></optgroup><option value="기타">기타</option></select><input class="lift-sets" type="number" min="1" placeholder="세트" aria-label="세트"><input class="lift-weight" type="number" min="0" step="0.5" placeholder="중량 kg" aria-label="중량 kg"><button type="button" class="btn" aria-label="이 운동 삭제" onclick="this.parentElement.remove()">×</button>';box.appendChild(row);row.querySelector('.lift-name').value=item.name||'';row.querySelector('.lift-sets').value=item.sets||'';row.querySelector('.lift-weight').value=item.weight||'';}
+function loadStrengthRows(items){$('strengthRows').innerHTML='';if(Array.isArray(items)&&items.length)items.forEach(x=>addStrengthRow(x));else addStrengthRow()}
+function saveExercise(){let d=$('exerciseDate').value;if(!d)return alert('날짜를 선택하세요.');let strengthItems=[...$('strengthRows').querySelectorAll('.strength-row')].map(r=>({name:r.querySelector('.lift-name').value.trim(),sets:r.querySelector('.lift-sets').value,weight:r.querySelector('.lift-weight').value})).filter(x=>x.name||x.sets||x.weight);data.exercise[d]={workout:$('workout').value,strengthItems,type:$('cardioType').value,minutes:$('minutes').value,speed:$('speed').value,incline:$('incline').value,distance:$('distance').value};persist();renderHome();alert('운동 기록을 저장했어요.')}
+function duration(b,w){let [bh,bm]=b.split(':').map(Number),[wh,wm]=w.split(':').map(Number),m=wh*60+wm-(bh*60+bm);if(m<0)m+=1440;return Math.floor(m/60)+'시간 '+m%60+'분'}
+function saveSleep(){let d=$('sleepDate').value,b=$('bed').value,w=$('wake').value;if(!d||!b||!w)return alert('날짜와 취침·기상 시간을 입력하세요.');data.sleep[d]={bed:b,wake:w,duration:duration(b,w)};persist();$('sleepDuration').textContent='수면 시간: '+duration(b,w);renderHome();alert('수면 기록을 저장했어요.')}
+function weekKey(s){let d=new Date(s+'T12:00:00'),day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function saveWeight(){let date=$('weightDate').value,v=parseFloat($('weight').value);if(!date||!v||v<30||v>300)return alert('날짜와 올바른 체중(kg)을 입력하세요.');let wk=weekKey(date),same=Object.keys(data.weights).find(k=>weekKey(k)===wk&&k!==date);if(same)return alert('이번 주에는 '+same+'에 이미 기록했어요. 주 1회 기록 원칙에 따라 다음 주에 입력해 주세요.');data.weights[date]=v;persist();$('weight').value='';renderHome();alert('이번 주 체중을 저장했어요!')}
+function renderWeight(){let arr=Object.entries(data.weights).sort((a,b)=>a[0].localeCompare(b[0])),latest=arr.length?arr[arr.length-1][1]:103;let start=103,remaining=Math.max(0,latest-78),progress=Math.max(0,Math.min(100,(103-latest)/25*100));$('weightNow').innerHTML=latest.toFixed(1)+'<span class="unit">kg</span>';$('latestWeight').textContent=latest.toFixed(1)+' kg';$('remaining').textContent=remaining.toFixed(1)+'kg '+(remaining===0?'목표에 도달했어요!':'남았어요');$('goalProgress').style.width=progress+'%';let recent=arr.slice(-8);let svg=$('weightChart');if(!recent.length){svg.innerHTML='<text x="300" y="82" text-anchor="middle" fill="#9aa69e" font-size="16">체중을 기록하면 변화 그래프가 표시돼요</text>';$('weightHistory').textContent='아직 체중 기록이 없습니다.';return}let vals=recent.map(x=>x[1]),min=Math.min(...vals,78)-1,max=Math.max(...vals,103)+1,pts=recent.map((x,i)=>[65+i*(510/Math.max(1,recent.length-1)),125-(x[1]-min)/(max-min)*100]);let poly=pts.map(p=>p.join(',')).join(' ');let ticks=[min,(min+max)/2,max];svg.innerHTML=ticks.map(v=>{let y=125-(v-min)/(max-min)*100;return '<line x1="55" y1="'+y+'" x2="580" y2="'+y+'" stroke="#e7eee9"/><text x="48" y="'+(y+4)+'" text-anchor="end" fill="#8a978f" font-size="11">'+v.toFixed(1)+'kg</text>'}).join('')+'<polyline points="'+poly+'" fill="none" stroke="#4b9b6b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'+pts.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="white" stroke="#4b9b6b" stroke-width="3"/>').join('')+pts.map((p,i)=>'<text x="'+p[0]+'" y="146" text-anchor="middle" fill="#8a978f" font-size="11">'+(i+1)+'주</text>').join('');$('weightHistory').innerHTML=arr.slice(-5).reverse().map(([d,v])=>'<div class="listitem">'+d+' · <b>'+Number(v).toFixed(1)+'kg</b></div>').join('')}
+function renderHome(){renderWeight();let d=today(),f=data.food[d],e=data.exercise[d],s=data.sleep[d],done=[f,e,s].filter(Boolean).length,pct=Math.round(done/3*100);$('todaySummary').innerHTML=`<div class="goal-overview"><div><span class="small">DAILY CHECK</span><h3 style="margin:4px 0 2px">오늘의 목표</h3><span class="small">세 가지 루틴을 하나씩 채워봐요.</span></div><div class="goal-ring" style="--progress:${pct*3.6}deg"><b>${done}/3</b><small>완료</small></div></div>`+[ ['식단',f?'기록 완료':'아직 기록 전','food'],['운동',e?'기록 완료':'아직 기록 전','exercise'],['수면',s?'기록 완료':'아직 기록 전','sleep']].map(([n,v,id])=>`<div class="listitem workrow"><span class="day">${id==='food'?'식':id==='exercise'?'운':'잠'}</span><div style="flex:1"><b>${n}</b><small>${v}</small></div><button class="btn" style="margin:0" onclick="show('${id}')">기록하기</button></div>`).join('')+'<p class="small">기록은 이 기기에 저장됩니다. 인터넷 없이도 사용할 수 있어요.</p>'}
+function renderCalendar(){let y=viewMonth.getFullYear(),m=viewMonth.getMonth();$('monthLabel').textContent=y+'년 '+(m+1)+'월';let first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate(),out=['일','월','화','수','목','금','토'].map(x=>'<div class="small">'+x+'</div>').join('');for(let i=0;i<first;i++)out+='<div></div>';for(let n=1;n<=last;n++){let k=y+'-'+String(m+1).padStart(2,'0')+'-'+String(n).padStart(2,'0'),has=data.food[k]||data.exercise[k]||data.sleep[k]||data.weights[k];out+=`<div class="${(k===today()?'today ':'')+(has?'logged':'')}" onclick="selectDay('${k}')">${n}${has?' •':''}</div>`}$('calendarGrid').innerHTML=out}
+function changeMonth(n){viewMonth.setMonth(viewMonth.getMonth()+n);renderCalendar()}
+function selectDay(d){selected=d;$('selectedLabel').textContent=d+' 기록';let f=data.food[d],e=data.exercise[d],s=data.sleep[d],w=data.weights[d],a=[];if(f)a.push('식단: '+[['아침',f.breakfast],['점심',f.lunch],['저녁',f.dinner],['간식',f.snack]].filter(x=>x[1]).map(x=>x.join(' ')).join(' / '));if(e){let lifts=(e.strengthItems||[]).map(x=>x.name+' '+(x.sets||'-')+'세트 '+(x.weight||'-')+'kg').join(', ');a.push('운동: '+e.workout+(lifts?' · '+lifts:'')+' · '+e.type+' '+(e.minutes||'-')+'분');}if(s)a.push('수면: '+s.bed+' 취침 / '+s.wake+' 기상 ('+s.duration+')');if(w)a.push('체중: '+w+'kg');$('selectedRecords').innerHTML=a.length?a.map(x=>'<div class="listitem">'+x+'</div>').join(''):'저장된 기록이 없습니다.'}
+function syncNativeAlarms(){if(!window.AndroidNotifications)return;let a=data.alarms||{};[['exercise',a.exercise],['bed',a.bed],['sleep',a.sleep]].forEach(([k,t])=>{if(t)AndroidNotifications.scheduleDaily(k,t);});}
+function saveAlarms(){data.alarms={exercise:$('exerciseAlarm').value,bed:$('bedAlarm').value,sleep:$('sleepAlarm').value};persist();syncNativeAlarms();$('alarmStatus').textContent=window.AndroidNotifications?'휴대폰 알림으로 매일 예약했어요. 앱을 닫아도 알림을 받을 수 있습니다.':'알림 시간이 저장됐어요. 종료 상태 알림은 Android 앱 설치본에서 지원됩니다.'}
+function loadAlarms(){let a=data.alarms;if(a.exercise)$('exerciseAlarm').value=a.exercise;if(a.bed)$('bedAlarm').value=a.bed;if(a.sleep)$('sleepAlarm').value=a.sleep}
+function requestNotify(){if(window.AndroidNotifications){AndroidNotifications.requestPermission();$('alarmStatus').textContent='Android 알림 권한을 확인하고 있어요. 휴대폰 설정에서 알림 허용을 켜 주세요.';return}if(!('Notification'in window))return alert('Android 설치 앱에서 알림 권한을 설정할 수 있습니다.');Notification.requestPermission().then(p=>alert(p==='granted'?'알림 권한이 허용됐어요.':'알림 권한이 허용되지 않았어요.'))}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='나만의하루약속_기록.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(ev){let file=ev.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x||typeof x!=='object')throw Error();data={...data,...x};persist();renderHome();renderCalendar();alert('백업 기록을 가져왔어요.')}catch(e){alert('올바른 백업 파일이 아닙니다.')}};r.readAsText(file)}
+init();
+</script>
+
+
+</body></html>
