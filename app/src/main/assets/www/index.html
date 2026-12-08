@@ -64,6 +64,27 @@ footer{text-align:center;color:#9aa69e;font-size:11px;padding:20px}
 .strength-row button{padding:9px 0;min-width:36px}
 .strength-head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(62px,.7fr) minmax(75px,.8fr) 36px;gap:6px;color:var(--muted);font-size:11px;margin-top:10px}
 @media(max-width:380px){.strength-row,.strength-head{grid-template-columns:minmax(0,1.3fr) 58px 70px 32px;gap:4px}}
+/* 고급스러운 포레스트 그린 + 웜 크림 테마 */
+:root{--deep:#173d30;--green:#315f49;--mint:#e8eee6;--bg:#f3f0e7;--ink:#24352c;--muted:#7d857d;--line:#e8e2d5;--white:#fffdf8}
+body{background:#f3f0e7;color:var(--ink)}
+header{background:#173d30;color:#fff;max-width:none;padding:25px max(20px,calc((100% - 712px)/2)) 22px;}
+header p{color:#d4dfd5}header .badge{background:#315744;color:#e8eee6;border:1px solid #557260}
+main{padding-top:16px}
+.card{background:#fffdf8;border:1px solid #e8e2d5;border-radius:21px;box-shadow:0 3px 12px rgba(40,48,38,.045)}
+.hero{background:#173d30;color:#fffdf8;border:1px solid #254d3d;box-shadow:none}
+.goalbox{background:#285440;border:1px solid #426b55}
+.badge{background:#e8eee6;color:#315f49}
+.btn{background:#e8eee6;color:#315f49}
+.btn.primary{background:#315f49;color:#fffdf8}
+.day{background:#e8eee6;color:#315f49}
+input,textarea,select{background:#fffefa;border-color:#e5dfd2}
+.exercise-img,.guide-visual{background:#f0eee5}
+.meal-card,.gif-card{background:#fbfaf5;border-color:#e8e2d5}
+.meal-art{background:#efeee5}
+.tabs{background:rgba(255,253,248,.97);border-top-color:#e5dfd2}
+.tabs button.active{background:#e8eee6;color:#315f49}
+.daygrid .today{background:#315f49}.daygrid .logged{outline-color:#9baa91;background:#e8eee6}
+@media(min-width:650px){header{padding-left:max(24px,calc((100% - 712px)/2));padding-right:max(24px,calc((100% - 712px)/2))}}
 </style>
 <style id="remove-scroll-top-control">
 /* 스크롤 위로 이동하는 떠있는 화살표 버튼 제거 */
@@ -80,7 +101,7 @@ footer{text-align:center;color:#9aa69e;font-size:11px;padding:20px}
   <p id="remaining" style="margin:20px 0 8px;font-size:15px">목표까지 25.0kg 남았어요</p><div class="progress"><span id="goalProgress" style="width:0%"></span></div>
   <div class="progresslabels"><span>시작 103kg</span><span>목표 78kg</span></div>
  </div>
- <div class="sectionhead"><h2>체중 변화</h2><span class="badge">주간 기록</span></div>
+ <div class="sectionhead"><h2>체중 변화</h2></div>
  <div class="card"><div class="small">최근 기록</div><div style="font-size:30px;font-weight:750;margin:2px 0 4px" id="latestWeight">103.0 kg</div><svg class="chart" id="weightChart" viewBox="0 0 600 150" preserveAspectRatio="none" aria-label="체중 변화 그래프"></svg><div id="weightHistory" class="history small">아직 체중 기록이 없습니다.</div>
   <label>이번 주 측정 날짜</label><input id="weightDate" type="date"><div class="row"><input id="weight" type="number" step="0.1" min="30" max="300" placeholder="몸무게 (kg)"><button class="btn primary" onclick="saveWeight()">체중 저장</button></div><p class="small">일주일에 한 번, 비슷한 요일과 시간에 측정하세요.</p>
  </div>
@@ -167,7 +188,7 @@ function duration(b,w){let [bh,bm]=b.split(':').map(Number),[wh,wm]=w.split(':')
 function saveSleep(){let d=$('sleepDate').value,b=$('bed').value,w=$('wake').value;if(!d||!b||!w)return alert('날짜와 취침·기상 시간을 입력하세요.');data.sleep[d]={bed:b,wake:w,duration:duration(b,w)};persist();$('sleepDuration').textContent='수면 시간: '+duration(b,w);renderHome();alert('수면 기록을 저장했어요.')}
 function weekKey(s){let d=new Date(s+'T12:00:00'),day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function saveWeight(){let date=$('weightDate').value,v=parseFloat($('weight').value);if(!date||!v||v<30||v>300)return alert('날짜와 올바른 체중(kg)을 입력하세요.');let wk=weekKey(date),same=Object.keys(data.weights).find(k=>weekKey(k)===wk&&k!==date);if(same)return alert('이번 주에는 '+same+'에 이미 기록했어요. 주 1회 기록 원칙에 따라 다음 주에 입력해 주세요.');data.weights[date]=v;persist();$('weight').value='';renderHome();alert('이번 주 체중을 저장했어요!')}
-function renderWeight(){let arr=Object.entries(data.weights).sort((a,b)=>a[0].localeCompare(b[0])),latest=arr.length?arr[arr.length-1][1]:103;let start=103,remaining=Math.max(0,latest-78),progress=Math.max(0,Math.min(100,(103-latest)/25*100));$('weightNow').innerHTML=latest.toFixed(1)+'<span class="unit">kg</span>';$('latestWeight').textContent=latest.toFixed(1)+' kg';$('remaining').textContent=remaining.toFixed(1)+'kg '+(remaining===0?'목표에 도달했어요!':'남았어요');$('goalProgress').style.width=progress+'%';let recent=arr.slice(-8);let svg=$('weightChart');if(!recent.length){svg.innerHTML='<text x="300" y="82" text-anchor="middle" fill="#9aa69e" font-size="16">체중을 기록하면 변화 그래프가 표시돼요</text>';$('weightHistory').textContent='아직 체중 기록이 없습니다.';return}let vals=recent.map(x=>x[1]),min=Math.min(...vals,78)-1,max=Math.max(...vals,103)+1,pts=recent.map((x,i)=>[25+i*(550/Math.max(1,recent.length-1)),125-(x[1]-min)/(max-min)*100]);let poly=pts.map(p=>p.join(',')).join(' ');svg.innerHTML='<line x1="20" y1="125" x2="580" y2="125" stroke="#e7eee9"/><polyline points="'+poly+'" fill="none" stroke="#4b9b6b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'+pts.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="white" stroke="#4b9b6b" stroke-width="3"/>').join('')+pts.map((p,i)=>'<text x="'+p[0]+'" y="146" text-anchor="middle" fill="#8a978f" font-size="11">'+(i+1)+'주</text>').join('');$('weightHistory').innerHTML=arr.slice(-5).reverse().map(([d,v])=>'<div class="listitem">'+d+' · <b>'+Number(v).toFixed(1)+'kg</b></div>').join('')}
+function renderWeight(){let arr=Object.entries(data.weights).sort((a,b)=>a[0].localeCompare(b[0])),latest=arr.length?arr[arr.length-1][1]:103;let start=103,remaining=Math.max(0,latest-78),progress=Math.max(0,Math.min(100,(103-latest)/25*100));$('weightNow').innerHTML=latest.toFixed(1)+'<span class="unit">kg</span>';$('latestWeight').textContent=latest.toFixed(1)+' kg';$('remaining').textContent=remaining.toFixed(1)+'kg '+(remaining===0?'목표에 도달했어요!':'남았어요');$('goalProgress').style.width=progress+'%';let recent=arr.slice(-8);let svg=$('weightChart');if(!recent.length){svg.innerHTML='<text x="300" y="82" text-anchor="middle" fill="#9aa69e" font-size="16">체중을 기록하면 변화 그래프가 표시돼요</text>';$('weightHistory').textContent='아직 체중 기록이 없습니다.';return}let vals=recent.map(x=>x[1]),min=Math.min(...vals,78)-1,max=Math.max(...vals,103)+1,pts=recent.map((x,i)=>[65+i*(510/Math.max(1,recent.length-1)),125-(x[1]-min)/(max-min)*100]);let poly=pts.map(p=>p.join(',')).join(' ');let ticks=[min,(min+max)/2,max];svg.innerHTML=ticks.map(v=>{let y=125-(v-min)/(max-min)*100;return '<line x1="55" y1="'+y+'" x2="580" y2="'+y+'" stroke="#e7eee9"/><text x="48" y="'+(y+4)+'" text-anchor="end" fill="#8a978f" font-size="11">'+v.toFixed(1)+'kg</text>'}).join('')+'<polyline points="'+poly+'" fill="none" stroke="#4b9b6b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'+pts.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="white" stroke="#4b9b6b" stroke-width="3"/>').join('')+pts.map((p,i)=>'<text x="'+p[0]+'" y="146" text-anchor="middle" fill="#8a978f" font-size="11">'+(i+1)+'주</text>').join('');$('weightHistory').innerHTML=arr.slice(-5).reverse().map(([d,v])=>'<div class="listitem">'+d+' · <b>'+Number(v).toFixed(1)+'kg</b></div>').join('')}
 function renderHome(){renderWeight();let d=today(),f=data.food[d],e=data.exercise[d],s=data.sleep[d];$('todaySummary').innerHTML=[['식단',f?'기록 완료':'아직 기록 전','food'],['운동',e?'기록 완료':'아직 기록 전','exercise'],['수면',s?'기록 완료':'아직 기록 전','sleep']].map(([n,v,id])=>`<div class="listitem workrow"><span class="day">${id==='food'?'식':id==='exercise'?'운':'잠'}</span><div style="flex:1"><b>${n}</b><small>${v}</small></div><button class="btn" style="margin:0" onclick="show('${id}')">기록하기</button></div>`).join('')+'<p class="small">기록은 이 기기에 저장됩니다. 인터넷 없이도 사용할 수 있어요.</p>'}
 function renderCalendar(){let y=viewMonth.getFullYear(),m=viewMonth.getMonth();$('monthLabel').textContent=y+'년 '+(m+1)+'월';let first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate(),out=['일','월','화','수','목','금','토'].map(x=>'<div class="small">'+x+'</div>').join('');for(let i=0;i<first;i++)out+='<div></div>';for(let n=1;n<=last;n++){let k=y+'-'+String(m+1).padStart(2,'0')+'-'+String(n).padStart(2,'0'),has=data.food[k]||data.exercise[k]||data.sleep[k]||data.weights[k];out+=`<div class="${(k===today()?'today ':'')+(has?'logged':'')}" onclick="selectDay('${k}')">${n}${has?' •':''}</div>`}$('calendarGrid').innerHTML=out}
 function changeMonth(n){viewMonth.setMonth(viewMonth.getMonth()+n);renderCalendar()}
